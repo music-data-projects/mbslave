@@ -54,6 +54,7 @@ class DatabaseConfig(object):
         self.password: Optional[str] = None
         self.admin_user: str = 'postgres'
         self.admin_password: Optional[str] = None
+        self.sslmode: Optional[str] = None
 
     def create_psycopg2_kwargs(self, superuser=False, no_db=False):
         kwargs = {}
@@ -71,6 +72,8 @@ class DatabaseConfig(object):
             kwargs['host'] = self.host
         if self.port is not None:
             kwargs['port'] = self.port
+        if self.sslmode is not None:
+            kwargs['sslmode'] = self.sslmode
         return kwargs
 
     def create_psql_args(self, superuser=False, no_db=False):
@@ -105,6 +108,8 @@ class DatabaseConfig(object):
             self.admin_user = parser.get(section, 'admin_user')
         if parser.has_option(section, 'admin_password'):
             self.admin_password = parser.get(section, 'admin_password')
+        if parser.has_option(section, 'sslmode'):
+            self.sslmode = parser.get(section, 'sslmode')
 
     def read_env(self, prefix):
         read_env_item(self, 'name', prefix + 'DB_DB')
@@ -114,6 +119,7 @@ class DatabaseConfig(object):
         read_env_item(self, 'password', prefix + 'DB_PASSWORD')
         read_env_item(self, 'admin_user', prefix + 'DB_ADMIN_USER')
         read_env_item(self, 'admin_password', prefix + 'DB_ADMIN_PASSWORD')
+        read_env_item(self, 'sslmode', prefix + 'DB_SSLMODE')
 
 
 class SchemasConfig(object):

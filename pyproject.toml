@@ -27,3 +27,12 @@ mbslave = "mbslave.replication:main"
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "mbslave"
+version = "1.0"
+description = "mbslave tool"
+dependencies = [
+    "prometheus-client>=0.23.1",
+    "psycopg2-binary>=2.9.11",
+]
